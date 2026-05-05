@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BSC USDT 每日监控</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">BSC 合约 USDT 流量</p>
+          <h1>每日 18:00 周期监控</h1>
+        </div>
+        <button id="refreshBtn" class="primary-btn" type="button">刷新数据</button>
+      </section>
+
+      <section class="controls" aria-label="查询配置">
+        <label>
+          <span>数据源</span>
+          <select id="dataSource">
+            <option value="rpc" selected>免费 RPC</option>
+            <option value="etherscan">Etherscan V2</option>
+          </select>
+        </label>
+        <label>
+          <span>BSC RPC 地址</span>
+          <input id="rpcUrl" type="url" value="https://bsc-dataseed.binance.org/" autocomplete="off" />
+        </label>
+        <label>
+          <span>Etherscan V2 API Key</span>
+          <input id="apiKey" type="password" placeholder="粘贴你的 Etherscan V2 API Key" autocomplete="off" />
+        </label>
+        <label>
+          <span>统计天数</span>
+          <input id="days" type="number" min="1" max="90" value="14" />
+        </label>
+        <label>
+          <span>目标合约</span>
+          <input id="targetAddress" type="text" value="0xc8DDa9Ed37f392584c42B0dd82D33Df441B8b59c" />
+        </label>
+        <label>
+          <span>USDT 合约</span>
+          <input id="tokenAddress" type="text" value="0x55d398326f99059fF775485246999027B3197955" />
+        </label>
+      </section>
+
+      <section class="status-line" aria-live="polite">
+        <span id="statusText">免费 API 不支持 BSC，默认使用免费 RPC 读取链上数据。</span>
+        <span id="updatedAt"></span>
+      </section>
+
+      <section class="summary-grid" aria-label="汇总数据">
+        <article class="metric official">
+          <div>
+            <span>官方充值</span>
+            <strong id="officialTotal">0.00</strong>
+          </div>
+          <small id="officialCount">0 笔</small>
+        </article>
+        <article class="metric user-in">
+          <div>
+            <span>用户充值</span>
+            <strong id="userDepositTotal">0.00</strong>
+          </div>
+          <small id="userDepositCount">0 笔</small>
+        </article>
+        <article class="metric user-out">
+          <div>
+            <span>用户提现</span>
+            <strong id="withdrawTotal">0.00</strong>
+          </div>
+          <small id="withdrawCount">0 笔</small>
+        </article>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>统计周期</th>
+              <th>官方充值</th>
+              <th>笔数</th>
+              <th>用户充值</th>
+              <th>笔数</th>
+              <th>用户提现</th>
+              <th>笔数</th>
+              <th>净流入</th>
+            </tr>
+          </thead>
+          <tbody id="dailyRows">
+            <tr>
+              <td colspan="8" class="empty">暂无数据</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="details">
+        <div class="panel">
+          <h2>分类规则</h2>
+          <dl>
+            <div><dt>官方充值</dt><dd>USDT 转入目标合约，交易方法为 <code>transfer</code> 或 <code>0x9265bb9d</code></dd></div>
+            <div><dt>用户充值</dt><dd>USDT 转入目标合约，交易方法为 <code>0xc32f8841</code></dd></div>
+            <div><dt>用户提现</dt><dd>USDT 从目标合约转出，交易方法为 <code>withdrawToken</code></dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h2>最近交易</h2>
+          <div id="recentTx" class="tx-list">刷新后显示。</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
